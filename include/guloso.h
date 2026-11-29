@@ -8,10 +8,9 @@
 class Guloso {
     public:
         Guloso();
-        vector <int> geraLcOrdenada(int n);
-        void atualizaLC();
+        vector <int> geraLcOrdenada(int n, Grafo* g);
         void verificaCiclo();
-        Grafo* geraAGMaxFolhas(Grafo g);
+        Grafo* geraAGMaxFolhas(Grafo* g);
 };
 
 #endif

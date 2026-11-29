@@ -36,7 +36,7 @@ int Grafo::retornaGrau(int v) {
     int g = 0;
 
     for (int i = 0; i < this->n; i++) {
-        if (this->matriz[v][i] == 1) g++;
+        if (this->matriz[v-1][i] == 1) g++;
     }
 
     return g;
@@ -55,4 +55,13 @@ void Grafo::imprimeGrafo() {
                 cout << i + 1 << ' ' << j + 1 << '\n';
         }
     }
+}
+
+bool Grafo::verificaAresta(int v, int u){
+    int i = v - 1;
+    int j = u - 1;
+    if(matriz[i][j] == 1){
+        return true;
+    }
+    return false;
 }

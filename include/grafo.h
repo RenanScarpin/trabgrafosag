@@ -24,6 +24,9 @@ class Grafo {
         int retornaGrau(int v);
 
         void imprimeGrafo();
+
+        bool verificaAresta(int v, int u);
+
 };
 
 #endif
