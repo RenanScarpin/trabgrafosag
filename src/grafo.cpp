@@ -1,0 +1,44 @@
+#include <iostream>
+#include "grafo.h"
+
+using namespace std;
+
+Grafo::Grafo(int n) {
+    this->n = n;
+
+    // cria vértices
+    for (int i = 1; i <= n; i++)
+        this->nos.emplace_back(i);
+
+    // inicializa matriz com 0s
+    this->inicializaMatriz();
+}
+
+void Grafo::inicializaMatriz() {
+    matriz.resize(this->n, vector<int>(this->n, 0));
+}
+
+void Grafo::adicionaAresta(int v, int u) {
+    if (v >= 1 && v <= n && u >= 1 && u <= n) {
+        int i = v - 1;
+        int j = u - 1;
+
+        this->matriz[i][j] = 1;
+        this->matriz[j][i] = 1;
+    }
+}
+
+// imprime grafo como:
+// vértices (1, 2, 3)
+// arestas (1 2, 2 3)
+void Grafo::imprimeGrafo() {
+    for (int i = 0; i < this->n; i++)
+        cout << this->nos[i].getId() << '\n';
+
+    for (int i = 0; i < this->n; i++) {
+        for (int j = i + 1; j < this->n; j++) {
+            if (this->matriz[i][j] == 1)
+                cout << i + 1 << ' ' << j + 1 << '\n';
+        }
+    }
+}
