@@ -14,10 +14,14 @@ class Grafo {
     
     public:
         Grafo(int n);
+
+        int getN();
         
         void inicializaMatriz();
 
         void adicionaAresta(int v, int u);
+
+        int retornaGrau(int v);
 
         void imprimeGrafo();
 };

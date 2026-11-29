@@ -14,6 +14,10 @@ Grafo::Grafo(int n) {
     this->inicializaMatriz();
 }
 
+int Grafo::getN() {
+    return this->n;
+}
+
 void Grafo::inicializaMatriz() {
     matriz.resize(this->n, vector<int>(this->n, 0));
 }
@@ -26,6 +30,16 @@ void Grafo::adicionaAresta(int v, int u) {
         this->matriz[i][j] = 1;
         this->matriz[j][i] = 1;
     }
+}
+
+int Grafo::retornaGrau(int v) {
+    int g = 0;
+
+    for (int i = 0; i < this->n; i++) {
+        if (this->matriz[v][i] == 1) g++;
+    }
+
+    return g;
 }
 
 // imprime grafo como:
