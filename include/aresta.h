@@ -5,17 +5,18 @@ class Aresta {
     private: 
         int origem;
         int destino;
+    
     public:
-        Aresta(int origem, int destino){
-            this.origem = origem;
-            this.destino = destino;
+        Aresta(int origem, int destino) {
+            this->origem = origem;
+            this->destino = destino;
         }
 
-        int getOrigem(){
+        int getOrigem() {
             return origem;
         }
 
-        int getDestino(){
+        int getDestino() {
             return destino;
         }
 };

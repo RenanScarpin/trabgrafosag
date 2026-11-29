@@ -4,12 +4,13 @@
 class No {
     private: 
         int id;
+    
     public:
-        No(int id){
-            this.id=id;
+        No(int id) {
+            this->id = id;
         }
 
-        int getId(){
+        int getId() {
             return id;
         }
 };
