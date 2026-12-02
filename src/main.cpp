@@ -1,6 +1,7 @@
 #include <iostream>
 #include "grafo.h"
 #include "guloso.h"
+#include "guloso_randomizado.h"
 using namespace std;
 
 
@@ -22,5 +23,10 @@ int main () {
     Guloso* guloso = new Guloso();
     Grafo* g2 = guloso->geraAGMaxFolhas(g);
     g2->imprimeGrafo();
+
+    cout << "\nGuloso Randomizado"<< endl;
+    GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
+    Grafo*  g3 = guloso_randomizado->geraAGMaxFolhas(g,0.5,5);
+    g3->imprimeGrafo();
     return 0;
 }

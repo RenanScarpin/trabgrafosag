@@ -21,11 +21,6 @@ vector<int> Guloso::geraLcOrdenada(int n, Grafo* g) {
     return LC;
 }
 
-// verifica se forma ciclo
-void Guloso::verificaCiclo() {
-
-}
-
 Grafo* Guloso::geraAGMaxFolhas(Grafo* g) {
 
     // solução final: matriz com 1s apenas nos vértices incluídos na árvore

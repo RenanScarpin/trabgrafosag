@@ -22,6 +22,10 @@ void Grafo::inicializaMatriz() {
     matriz.resize(this->n, vector<int>(this->n, 0));
 }
 
+vector<vector<int>> Grafo::getMatriz(){
+    return this->matriz;
+}
+
 void Grafo::adicionaAresta(int v, int u) {
     if (v >= 1 && v <= n && u >= 1 && u <= n) {
         int i = v - 1;

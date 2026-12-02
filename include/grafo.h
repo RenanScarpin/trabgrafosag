@@ -25,6 +25,8 @@ class Grafo {
 
         void imprimeGrafo();
 
+        vector<vector<int>> getMatriz();
+
         bool verificaAresta(int v, int u);
 
 };
