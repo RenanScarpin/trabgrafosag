@@ -1,14 +1,16 @@
 #include <iostream>
 #include <algorithm>
 #include <cmath>
+#include <random>
 #include "guloso_randomizado.h"
 
 using namespace std;
 
 GulosoRandomizado::GulosoRandomizado() {}
 
-vector<int> verificaFolhas(Grafo* AGMaxFolhas){
-    vector<int> folhas = {};
+int GulosoRandomizado::verificaFolhas(Grafo* AGMaxFolhas){
+    int folhas = 0;
+
     for(int i = 0; i<AGMaxFolhas->getN(); i++){
         int cont = 0; 
         for(int j = 0; j<AGMaxFolhas->getN(); j++){
@@ -16,7 +18,7 @@ vector<int> verificaFolhas(Grafo* AGMaxFolhas){
                 cont++;
         }
         if(cont==1)
-            folhas.push_back(i+1);
+            folhas++;
     }
     return folhas;
 }
@@ -37,13 +39,16 @@ vector<int> GulosoRandomizado::geraLcOrdenada(int n, Grafo* g) {
 }
 
 Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter) {
+    random_device rd;
+    mt19937 gerador(rd());
+
     int n = g->getN();
 
-    Grafo* AGMaxFolhas = new Grafo(n);
-
-    vector<int> S = {};
+    Grafo* melhorAG = new Grafo(n);
+    int maiorNumeroFolhas = -1;
 
     for(int i = 1; i<=numIter; i++){
+        Grafo* AGMaxFolhas = new Grafo(n);
         vector<int> W = {};
         vector<int> restantes = this->geraLcOrdenada(n,g);
         
@@ -70,8 +75,9 @@ Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter) {
             // verifica se k não ultrapassa o valor da LC
             k = min(k, int(LC.size()));
 
-            int inicio = k - 1;
-            int e = LC[inicio];
+            // define um sorteio entre 0 e k - 1
+            uniform_int_distribution<int> escolher(0, k - 1);
+            int e = LC[escolher(gerador)];
 
             if(W.empty()){
                 W.push_back(e);
@@ -88,10 +94,16 @@ Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter) {
             restantes.erase(find(restantes.begin(), restantes.end(), e));
         }
         
-        W = verificaFolhas(AGMaxFolhas);
-        if(W.size()>S.size())
-            S = W;
+        int numeroFolhas = verificaFolhas(AGMaxFolhas);
+
+        if (numeroFolhas > maiorNumeroFolhas) {
+            delete melhorAG;
+            melhorAG = AGMaxFolhas;
+            maiorNumeroFolhas = numeroFolhas;
+        } else {
+            delete AGMaxFolhas;
+        }
     }
     
-    return AGMaxFolhas;
+    return melhorAG;
 }

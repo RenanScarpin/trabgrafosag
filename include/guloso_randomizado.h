@@ -10,7 +10,7 @@ class GulosoRandomizado {
         GulosoRandomizado();
         vector <int> geraLcOrdenada(int n, Grafo* g);
         Grafo* geraAGMaxFolhas(Grafo* g, float a, int numIter);
-        vector<int> verificaFolhas(Grafo* AGMaxFolhas);
+        int verificaFolhas(Grafo* AGMaxFolhas);
 };
 
 #endif
