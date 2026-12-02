@@ -20,49 +20,55 @@ vector<int> Guloso::geraLcOrdenada(int n, Grafo* g) {
     
     return LC;
 }
-
 Grafo* Guloso::geraAGMaxFolhas(Grafo* g) {
-
     // solução final: matriz com 1s apenas nos vértices incluídos na árvore
+
     int n = g->getN();
 
     Grafo* AGMaxFolhas = new Grafo(n);
 
-    // inicia solução vazia com vértices
+    // inicia solução vazia
     vector<int> S = {};
 
-    // gera lista ordenada (crescente) de candidatos
-    vector<int> LC = this->geraLcOrdenada(n,g);
+    vector<int> restantes = this->geraLcOrdenada(n,g);
 
-    int i = 0;
+    while(!restantes.empty()){
+        vector<int> LC;
 
-    while (!LC.empty()){
+        // se a solução está vazia, LC = todos os vértices
         if(S.empty()){
-            cout<<LC[i];
-            S.push_back(LC[i]);
-            LC.erase(LC.begin());
-            i++;
-            continue;
+            LC = restantes;
+          // senão, LC recebe os vértices de restante que tem aresta para os vértices na solução
+        } else {
+            for(int e : restantes){
+                for(int v : S){
+                    if(g->verificaAresta(e, v)){
+                        LC.push_back(e);
+                        break;
+                    }
+                }
+            }
         }
 
-        int k;
-        bool adicionou = false;
+        if(LC.empty())
+            break;
 
-        for(k = 0; k<LC.size(); k++){
-            for(int j = 0; j< S.size(); j++){
-                if(g->verificaAresta(LC[k], S[j])){
-                    AGMaxFolhas->adicionaAresta(LC[k], S[j]);
-                    S.push_back(LC[k]);
-                    LC.erase(LC.begin() + k);
-                    adicionou = true;
+        int e = LC[0];
+
+        // percorre até achar o 1o vértice da solução que tem aresta pra e
+        if(!S.empty()){
+            for(int v : S){
+                if(g->verificaAresta(e, v)){
+                    AGMaxFolhas->adicionaAresta(e, v);
                     break;
                 }
             }
-            if(adicionou){
-                break;
-            }
         }
-        i++;
+
+        S.push_back(e);
+
+        // find retorna a posição de 'e' e retira de restantes
+        restantes.erase(find(restantes.begin(), restantes.end(), e));
     }  
     return AGMaxFolhas;
 }
