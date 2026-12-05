@@ -2,6 +2,8 @@
 #include "grafo.h"
 #include "guloso.h"
 #include "guloso_randomizado.h"
+#include <random>
+#include <chrono>
 using namespace std;
 
 
@@ -24,9 +26,16 @@ int main () {
     Grafo* g2 = guloso->geraAGMaxFolhas(g);
     g2->imprimeGrafo();
 
+    //guloso 
     cout << "\nGuloso Randomizado"<< endl;
     GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
-    Grafo*  g3 = guloso_randomizado->geraAGMaxFolhas(g,0.5,5);
+
+    //escolha da seed
+    unsigned seed = chrono::system_clock::now().time_since_epoch().count();
+    mt19937 generator(seed);
+
+    //guloso randomizado
+    Grafo*  g3 = guloso_randomizado->geraAGMaxFolhas(g,0.5,5, generator);
     g3->imprimeGrafo();
     return 0;
 }

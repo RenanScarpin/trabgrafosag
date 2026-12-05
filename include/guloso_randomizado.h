@@ -2,6 +2,7 @@
 #define GULOSO_RANDOMIZADO_H
 
 #include <vector>
+#include <random>
 #include "grafo.h"
 #include "aresta.h"
 
@@ -9,7 +10,7 @@ class GulosoRandomizado {
     public:
         GulosoRandomizado();
         vector <int> geraLcOrdenada(int n, Grafo* g);
-        Grafo* geraAGMaxFolhas(Grafo* g, float a, int numIter);
+        Grafo* geraAGMaxFolhas(Grafo* g, float a, int numIter, mt19937& generator);
         int verificaFolhas(Grafo* AGMaxFolhas);
 };
 

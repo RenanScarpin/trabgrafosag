@@ -38,10 +38,7 @@ vector<int> GulosoRandomizado::geraLcOrdenada(int n, Grafo* g) {
     return LC;
 }
 
-Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter) {
-    random_device rd;
-    mt19937 gerador(rd());
-
+Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter, mt19937& generator) {
     int n = g->getN();
 
     Grafo* melhorAG = new Grafo(n);
@@ -77,7 +74,7 @@ Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter) {
 
             // define um sorteio entre 0 e k - 1
             uniform_int_distribution<int> escolher(0, k - 1);
-            int e = LC[escolher(gerador)];
+            int e = LC[escolher(generator)];
 
             if(W.empty()){
                 W.push_back(e);
