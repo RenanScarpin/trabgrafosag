@@ -6,11 +6,13 @@
 #include "guloso_reativo.h"
 #include "saida.h"
 #include "csv.h"
+#include "verificador.h"
 #include <chrono>
 #include <random>
 #include <vector>
 #include <string>
 #include <sstream>
+#include <stdexcept>
 
 using namespace std;
 
@@ -39,6 +41,17 @@ void imprimeResumo(const string& nome, Grafo* grafo) {
     cout << "Numero de folhas: " << contaFolhas(grafo) << "\n\n";
 }
 
+int verificaSolucaoOuFalha(const string& nome, Grafo* grafo, Grafo* solucao, int valorReportado) {
+    const ResultadoVerificacao resultado = verificaSolucao(grafo, solucao, valorReportado);
+
+    if (!resultado.viavel || !resultado.verificaObjetivo) {
+        throw runtime_error("Verificacao falhou: " + nome);
+    }
+
+    cout << "Verificacao " << nome << ": OK\n";
+    return resultado.valorObjetivo;
+}
+
 int main (int argc, char* argv[]) {
     // verifica se a seed foi passada como argumento, se sim, converte em unsigned
     // se não, gera aleatoriamente
@@ -60,8 +73,10 @@ int main (int argc, char* argv[]) {
     Grafo* g2 = guloso->geraAGMaxFolhas(&g);
     double tempoGuloso = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
    
+    const int folhasGuloso = verificaSolucaoOuFalha(
+        "Guloso", &g, g2, contaFolhas(g2));
     imprimeResumo("Guloso", g2);
-    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso", "", -1, -1, seed, tempoGuloso, contaFolhas(g2));
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso", "", -1, -1, seed, tempoGuloso, folhasGuloso);
 
     //guloso randomizado
     GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
@@ -76,8 +91,10 @@ int main (int argc, char* argv[]) {
 
     double tempoRandomizado = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
     
+    const int folhasRandomizado = verificaSolucaoOuFalha(
+        "Guloso randomizado", &g, g3, contaFolhas(g3));
     imprimeResumo("Resultado randomizado", g3);
-    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso randomizado", to_string(alfaRandomizado), iteracoesRandomizado, -1, seed, tempoRandomizado, contaFolhas(g3), mediaRandomizado);
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso randomizado", to_string(alfaRandomizado), iteracoesRandomizado, -1, seed, tempoRandomizado, folhasRandomizado, mediaRandomizado);
 
     //guloso reativo
     GulosoReativo* guloso_reativo = new GulosoReativo();
@@ -93,6 +110,8 @@ int main (int argc, char* argv[]) {
     
     double tempoReativo = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
     
+    const int folhasReativo = verificaSolucaoOuFalha(
+        "Guloso reativo", &g, g4, contaFolhas(g4));
     imprimeResumo("Resultado reativo", g4);
 
     ostringstream alfasReativos;
@@ -101,7 +120,7 @@ int main (int argc, char* argv[]) {
         alfasReativos << a[i];
     }
     
-    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso reativo", alfasReativos.str(), iteracoesReativas, tamanhoBloco, seed, tempoReativo, contaFolhas(g4), mediaReativa, melhorAlfa);
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso reativo", alfasReativos.str(), iteracoesReativas, tamanhoBloco, seed, tempoReativo, folhasReativo, mediaReativa, melhorAlfa);
 
     salvaGrafos(g, *g2, *g3, *g4, "saida.txt");
 
