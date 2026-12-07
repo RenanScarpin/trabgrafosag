@@ -53,9 +53,13 @@ int verificaSolucaoOuFalha(const string& nome, Grafo* grafo, Grafo* solucao, int
 }
 
 int main (int argc, char* argv[]) {
-    // verifica se a seed foi passada como argumento, se sim, converte em unsigned
-    // se não, gera aleatoriamente
-    unsigned seed = argc > 1 ? static_cast<unsigned>(stoul(argv[1])) : random_device{}();
+    if (argc == 1) {
+        cerr << "Informe o arquivo da instancia.\n";
+        return 1;
+    }
+
+    const string instancia = argv[1];
+    unsigned seed = argc > 2 ? static_cast<unsigned>(stoul(argv[2])) : random_device{}();
     float alfaRandomizado;
     vector<float> alfasReativas;
     int iteracoesRandomizado;
@@ -86,7 +90,6 @@ int main (int argc, char* argv[]) {
     cout << "Seed usada: " << seed << "\n";
     mt19937 generator(seed);
 
-    const string instancia = "instancias/V0030_d10.txt";
     Grafo g = lerGrafo(instancia);
     int arestasInstancia = contaArestas(&g);
 
