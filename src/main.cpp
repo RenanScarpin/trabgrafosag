@@ -56,6 +56,32 @@ int main (int argc, char* argv[]) {
     // verifica se a seed foi passada como argumento, se sim, converte em unsigned
     // se não, gera aleatoriamente
     unsigned seed = argc > 1 ? static_cast<unsigned>(stoul(argv[1])) : random_device{}();
+    float alfaRandomizado;
+    vector<float> alfasReativas;
+    int iteracoesRandomizado;
+    int iteracoesReativas;
+    int tamanhoBloco;
+
+    cout << "Digite o alfa do guloso randomizado: ";
+    cin >> alfaRandomizado;
+
+    int quantidadeAlfas;
+    cout << "Quantos valores de alfa para o guloso reativo? ";
+    cin >> quantidadeAlfas;
+
+    for (int i = 0; i < quantidadeAlfas; i++) {
+        float alfa;
+        cout << "Digite o alfa " << i + 1 << ": ";
+        cin >> alfa;
+        alfasReativas.push_back(alfa);
+    }
+
+    cout << "Digite o numero de iteracoes do guloso randomizado: ";
+    cin >> iteracoesRandomizado;
+    cout << "Digite o numero de iteracoes do guloso reativo: ";
+    cin >> iteracoesReativas;
+    cout << "Digite o tamanho do bloco do guloso reativo: ";
+    cin >> tamanhoBloco;
     
     cout << "Seed usada: " << seed << "\n";
     mt19937 generator(seed);
@@ -81,8 +107,6 @@ int main (int argc, char* argv[]) {
     //guloso randomizado
     GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
 
-    const float alfaRandomizado = 0.5;
-    const int iteracoesRandomizado = 5;
     double mediaRandomizado = 0;
 
     inicio = chrono::steady_clock::now();
@@ -99,14 +123,11 @@ int main (int argc, char* argv[]) {
     //guloso reativo
     GulosoReativo* guloso_reativo = new GulosoReativo();
 
-    vector<float> a = {0.2, 0.3, 0.4};
-    const int iteracoesReativas = 100;
-    const int tamanhoBloco = 10;
     double mediaReativa = 0;
     float melhorAlfa = 0;
 
     inicio = chrono::steady_clock::now();
-    Grafo* g4 = guloso_reativo->geraAGMaxFolhas(&g, a, iteracoesReativas, tamanhoBloco, generator, &mediaReativa, &melhorAlfa);
+    Grafo* g4 = guloso_reativo->geraAGMaxFolhas(&g, alfasReativas, iteracoesReativas, tamanhoBloco, generator, &mediaReativa, &melhorAlfa);
     
     double tempoReativo = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
     
@@ -114,13 +135,13 @@ int main (int argc, char* argv[]) {
         "Guloso reativo", &g, g4, contaFolhas(g4));
     imprimeResumo("Resultado reativo", g4);
 
-    ostringstream alfasReativos;
-    for (size_t i = 0; i < a.size(); i++) {
-        if (i > 0) alfasReativos << ';';
-        alfasReativos << a[i];
+    ostringstream alfasRegistrados;
+    for (size_t i = 0; i < alfasReativas.size(); i++) {
+        if (i > 0) alfasRegistrados << ';';
+        alfasRegistrados << alfasReativas[i];
     }
     
-    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso reativo", alfasReativos.str(), iteracoesReativas, tamanhoBloco, seed, tempoReativo, folhasReativo, mediaReativa, melhorAlfa);
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso reativo", alfasRegistrados.str(), iteracoesReativas, tamanhoBloco, seed, tempoReativo, folhasReativo, mediaReativa, melhorAlfa);
 
     salvaGrafos(g, *g2, *g3, *g4, "saida.txt");
 
