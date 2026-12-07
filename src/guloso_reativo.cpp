@@ -29,7 +29,7 @@ void GulosoReativo::atualizaProbabilidades(vector<double>& p, const vector<int>&
     }
 }
 
-Grafo* GulosoReativo::geraAGMaxFolhas(Grafo* g, vector<float> alfas, int numIter, int bloco, mt19937& gerador){
+Grafo* GulosoReativo::geraAGMaxFolhas(Grafo* g, vector<float> alfas, int numIter,int bloco, mt19937& gerador, double* mediaFolhas, float* melhorAlfa){
     int n = g->getN();
     int m = alfas.size();   
 
@@ -42,6 +42,8 @@ Grafo* GulosoReativo::geraAGMaxFolhas(Grafo* g, vector<float> alfas, int numIter
     
     Grafo* melhorAG = new Grafo(n);
     int maiorNumeroFolhas = -1;
+    int somaFolhas = 0;
+    float alfaDaMelhorSolucao = 0;
 
     GulosoRandomizado* randomizado = new GulosoRandomizado();
     
@@ -59,15 +61,25 @@ Grafo* GulosoReativo::geraAGMaxFolhas(Grafo* g, vector<float> alfas, int numIter
 
         soma[indice] += numeroFolhas;
         qtd[indice]++;
+        somaFolhas += numeroFolhas;
 
         if(numeroFolhas > maiorNumeroFolhas){
             delete melhorAG;
             melhorAG = AGMaxFolhas;
             maiorNumeroFolhas = numeroFolhas;
+            alfaDaMelhorSolucao = alfa;
         }else{
             delete AGMaxFolhas;
         }
     }
+
+    if (mediaFolhas != 0) {
+        *mediaFolhas = numIter > 0 ? static_cast<double>(somaFolhas) / numIter : 0;
+    }
+    if (melhorAlfa != 0) {
+        *melhorAlfa = alfaDaMelhorSolucao;
+    }
+
     delete randomizado;
     return melhorAG;
 }

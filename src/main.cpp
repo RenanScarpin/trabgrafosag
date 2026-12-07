@@ -5,27 +5,38 @@
 #include "guloso_randomizado.h"
 #include "guloso_reativo.h"
 #include "saida.h"
+#include "csv.h"
+#include <chrono>
 #include <random>
 #include <vector>
+#include <string>
+#include <sstream>
 
 using namespace std;
 
-void imprimeResumo(const string& nome, Grafo* grafo) {
+int contaArestas(Grafo* grafo) {
     int somaGraus = 0;
-    int folhas = 0;
-
     for (int vertice = 1; vertice <= grafo->getN(); vertice++) {
-        int grau = grafo->retornaGrau(vertice);
-        somaGraus += grau;
-        if (grau == 1) {
+        somaGraus += grafo->retornaGrau(vertice);
+    }
+    return somaGraus / 2;
+}
+
+int contaFolhas(Grafo* grafo) {
+    int folhas = 0;
+    for (int vertice = 1; vertice <= grafo->getN(); vertice++) {
+        if (grafo->retornaGrau(vertice) == 1) {
             folhas++;
         }
     }
+    return folhas;
+}
 
+void imprimeResumo(const string& nome, Grafo* grafo) {
     cout << nome << "\n";
     cout << "Numero de vertices: " << grafo->getN() << "\n";
-    cout << "Numero de arestas: " << somaGraus / 2 << "\n";
-    cout << "Numero de folhas: " << folhas << "\n\n";
+    cout << "Numero de arestas: " << contaArestas(grafo) << "\n";
+    cout << "Numero de folhas: " << contaFolhas(grafo) << "\n\n";
 }
 
 int main (int argc, char* argv[]) {
@@ -35,25 +46,62 @@ int main (int argc, char* argv[]) {
     
     cout << "Seed usada: " << seed << "\n";
     mt19937 generator(seed);
-    Grafo g = lerGrafo("instancias/V0030_d10.txt");
+
+    const string instancia = "instancias/V0030_d10.txt";
+    Grafo g = lerGrafo(instancia);
+    int arestasInstancia = contaArestas(&g);
 
     imprimeResumo("Grafo carregado", &g);
 
     //guloso normal
     Guloso* guloso = new Guloso();
+    chrono::steady_clock::time_point inicio = chrono::steady_clock::now();
+
     Grafo* g2 = guloso->geraAGMaxFolhas(&g);
+    double tempoGuloso = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
+   
     imprimeResumo("Guloso", g2);
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso", "", -1, -1, seed, tempoGuloso, contaFolhas(g2));
 
     //guloso randomizado
     GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
-    Grafo*  g3 = guloso_randomizado->geraAGMaxFolhas(&g,0.5,5,generator);
+
+    const float alfaRandomizado = 0.5;
+    const int iteracoesRandomizado = 5;
+    double mediaRandomizado = 0;
+
+    inicio = chrono::steady_clock::now();
+    
+    Grafo* g3 = guloso_randomizado->geraAGMaxFolhas(&g, alfaRandomizado, iteracoesRandomizado, generator, &mediaRandomizado);
+
+    double tempoRandomizado = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
+    
     imprimeResumo("Resultado randomizado", g3);
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso randomizado", to_string(alfaRandomizado), iteracoesRandomizado, -1, seed, tempoRandomizado, contaFolhas(g3), mediaRandomizado);
 
     //guloso reativo
     GulosoReativo* guloso_reativo = new GulosoReativo();
+
     vector<float> a = {0.2, 0.3, 0.4};
-    Grafo* g4 = guloso_reativo->geraAGMaxFolhas(&g,a,100,10,generator);
+    const int iteracoesReativas = 100;
+    const int tamanhoBloco = 10;
+    double mediaReativa = 0;
+    float melhorAlfa = 0;
+
+    inicio = chrono::steady_clock::now();
+    Grafo* g4 = guloso_reativo->geraAGMaxFolhas(&g, a, iteracoesReativas, tamanhoBloco, generator, &mediaReativa, &melhorAlfa);
+    
+    double tempoReativo = chrono::duration<double, milli>(chrono::steady_clock::now() - inicio).count();
+    
     imprimeResumo("Resultado reativo", g4);
+
+    ostringstream alfasReativos;
+    for (size_t i = 0; i < a.size(); i++) {
+        if (i > 0) alfasReativos << ';';
+        alfasReativos << a[i];
+    }
+    
+    registraResultado(instancia, g.getN(), arestasInstancia, "Guloso reativo", alfasReativos.str(), iteracoesReativas, tamanhoBloco, seed, tempoReativo, contaFolhas(g4), mediaReativa, melhorAlfa);
 
     salvaGrafos(g, *g2, *g3, *g4, "saida.txt");
 

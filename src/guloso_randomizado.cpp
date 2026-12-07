@@ -38,11 +38,12 @@ vector<int> GulosoRandomizado::geraLcOrdenada(int n, Grafo* g) {
     return LC;
 }
 
-Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter, mt19937& generator) {
+Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter, mt19937& generator, double* mediaFolhas) {
     int n = g->getN();
 
     Grafo* melhorAG = new Grafo(n);
     int maiorNumeroFolhas = -1;
+    int somaFolhas = 0;
 
     for(int i = 1; i<=numIter; i++){
         Grafo* AGMaxFolhas = new Grafo(n);
@@ -92,6 +93,7 @@ Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter, mt1993
         }
         
         int numeroFolhas = verificaFolhas(AGMaxFolhas);
+        somaFolhas += numeroFolhas;
 
         if (numeroFolhas > maiorNumeroFolhas) {
             delete melhorAG;
@@ -100,6 +102,10 @@ Grafo* GulosoRandomizado::geraAGMaxFolhas(Grafo* g, float a, int numIter, mt1993
         } else {
             delete AGMaxFolhas;
         }
+    }
+
+    if (mediaFolhas != 0) {
+        *mediaFolhas = numIter > 0 ? static_cast<double>(somaFolhas) / numIter : 0;
     }
     
     return melhorAG;
