@@ -28,7 +28,13 @@ void imprimeResumo(const string& nome, Grafo* grafo) {
     cout << "Numero de folhas: " << folhas << "\n\n";
 }
 
-int main () {
+int main (int argc, char* argv[]) {
+    // verifica se a seed foi passada como argumento, se sim, converte em unsigned
+    // se não, gera aleatoriamente
+    unsigned seed = argc > 1 ? static_cast<unsigned>(stoul(argv[1])) : random_device{}();
+    
+    cout << "Seed usada: " << seed << "\n";
+    mt19937 generator(seed);
     Grafo g = lerGrafo("instancias/V0030_d10.txt");
 
     imprimeResumo("Grafo carregado", &g);
@@ -37,10 +43,6 @@ int main () {
     Guloso* guloso = new Guloso();
     Grafo* g2 = guloso->geraAGMaxFolhas(&g);
     imprimeResumo("Guloso", g2);
-
-    //escolha da seed
-    unsigned seed = chrono::system_clock::now().time_since_epoch().count();
-    mt19937 generator(seed);
 
     //guloso randomizado
     GulosoRandomizado* guloso_randomizado = new GulosoRandomizado();
