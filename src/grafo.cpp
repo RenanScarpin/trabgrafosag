@@ -50,13 +50,17 @@ int Grafo::retornaGrau(int v) {
 // vértices (1, 2, 3)
 // arestas (1 2, 2 3)
 void Grafo::imprimeGrafo() {
+    imprimeGrafo(cout);
+}
+
+void Grafo::imprimeGrafo(ostream& saida) {
     for (int i = 0; i < this->n; i++)
-        cout << this->nos[i].getId() << '\n';
+        saida << this->nos[i].getId() << '\n';
 
     for (int i = 0; i < this->n; i++) {
         for (int j = i + 1; j < this->n; j++) {
             if (this->matriz[i][j] == 1)
-                cout << i + 1 << ' ' << j + 1 << '\n';
+                saida << i + 1 << ' ' << j + 1 << '\n';
         }
     }
 }

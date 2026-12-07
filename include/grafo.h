@@ -24,6 +24,8 @@ class Grafo {
         int retornaGrau(int v);
 
         void imprimeGrafo();
+        
+        void imprimeGrafo(ostream& saida);
 
         vector<vector<int>> getMatriz();
 

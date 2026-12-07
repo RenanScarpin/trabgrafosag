@@ -4,8 +4,8 @@
 #include "guloso.h"
 #include "guloso_randomizado.h"
 #include "guloso_reativo.h"
+#include "saida.h"
 #include <random>
-#include <chrono>
 #include <vector>
 
 using namespace std;
@@ -54,6 +54,8 @@ int main (int argc, char* argv[]) {
     vector<float> a = {0.2, 0.3, 0.4};
     Grafo* g4 = guloso_reativo->geraAGMaxFolhas(&g,a,100,10,generator);
     imprimeResumo("Resultado reativo", g4);
+
+    salvaGrafos(g, *g2, *g3, *g4, "saida.txt");
 
     return 0;
 }
