@@ -260,7 +260,7 @@ int main(int argc, char* argv[]) {
     delete guloso_reativo;
 
     cout << "\nExperimentos finalizados!\n";
-    cout << "Resultados salvos em " + instancia + "resultados.csv\n";
+    cout << "Resultados salvos em resultados.csv\n";
     cout << "Melhores solucoes salvas em saida.txt\n";
 
     return 0;
