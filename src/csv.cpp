@@ -10,14 +10,7 @@ using namespace std;
 
 void registraResultado(const string& instancia, int vertices, int arestas,const string& algoritmo, const string& alfa, int iteracoes, int bloco, unsigned seed, double tempoMs, int melhorSolucao, double mediaFolhas, double melhorAlfa) {
     
-    string nomeInstancia = instancia.substr(instancia.find_last_of("/\\") + 1);
-
-    size_t pos = nomeInstancia.find_last_of('.');
-    if (pos != string::npos) {
-        nomeInstancia = nomeInstancia.substr(0, pos);
-    }
-    
-    const string caminho = nomeInstancia + "resultados.csv";
+    const string caminho = "resultados.csv";
     time_t agora = time(0);
     tm* horarioLocal = localtime(&agora);
     char dataHora[20];
